@@ -65,7 +65,7 @@ Every account creation and password update is secured with a **4-digit Email OTP
 ### Step 2: Import the TaskFlow MySQL Schema
 Open PowerShell or Command Prompt inside the project root folder and import `database/schema.sql`:
 
-**Option A — Using MySQL CLI (PowerShell / CMD):**
+**Option A — Using MySQL CLI (Command Prompt):**
 ```powershell
 mysql -u root -p < database\schema.sql
 ```

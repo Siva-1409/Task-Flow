@@ -11,8 +11,48 @@ TaskFlow is a full-stack productivity and task management web application built 
 Every account creation and password update is secured with a **4-digit Email OTP** delivered via **Nodemailer + Gmail SMTP**, with salted SHA-256 OTP hashing, 5-minute expiry, attempt limiting, and a 30-second resend cooldown.
 
 ---
+---
 
-## 2. Key Features
+## 2. System Architecture
+
+```mermaid
+flowchart TD
+    U["User / Browser"]
+
+    subgraph Frontend["Frontend Layer"]
+        UI["HTML5 + CSS3"]
+        JS["Vanilla JavaScript"]
+        CH["Chart.js + Lucide Icons"]
+    end
+
+    subgraph Backend["Backend Layer - Node.js + Express"]
+        API["REST API"]
+        MW["Security Middleware<br/>JWT / CSRF / Rate Limiting"]
+        CTRL["Controllers"]
+        MODEL["Data Models"]
+    end
+
+    DB[("MySQL Database<br/>7 Relational Tables")]
+    EMAIL["Nodemailer + Gmail SMTP<br/>Email OTP"]
+
+    U --> UI
+    UI --> JS
+    JS --> CH
+    JS <-->|"HTTP Requests / JSON"| API
+    API --> MW
+    MW --> CTRL
+    CTRL --> MODEL
+    MODEL <-->|"Parameterized SQL Queries"| DB
+    CTRL -->|"OTP / Email Requests"| EMAIL
+Architecture Flow:
+1. Users interact with the frontend through their browser.
+2. JavaScript communicates with the Express REST API.
+3. Security middleware validates requests and authentication.
+4. Controllers process application logic.
+5. Data models interact with MySQL using parameterized queries.
+6. Nodemailer sends verification and password-related emails through Gmail SMTP.
+
+## 3. Key Features
 
 - **Landing Page & Public Auth:** Modern SaaS landing page, Login, Registration with mandatory 4-digit Email OTP verification, and Password Recovery.
 - **4-Digit Email OTP Authentication (Gmail SMTP):**
@@ -29,7 +69,7 @@ Every account creation and password update is secured with a **4-digit Email OTP
 
 ---
 
-## 3. Technology Stack
+## 4. Technology Stack
 
 | Layer | Technology |
 | --- | --- |
@@ -43,7 +83,7 @@ Every account creation and password update is secured with a **4-digit Email OTP
 
 ---
 
-## 4. Prerequisites
+## 5. Prerequisites
 
 - **Node.js** v18.0 or higher (v20 LTS or v22 LTS recommended) with `npm`
 - **MySQL Server** 8.0+ (MySQL Community Server / MySQL Workbench / XAMPP / WAMP)
@@ -51,7 +91,7 @@ Every account creation and password update is secured with a **4-digit Email OTP
 
 ---
 
-## 5. Windows Installation & MySQL Database Setup
+## 6. Windows Installation & MySQL Database Setup
 
 ### Step 1: Install Node.js & MySQL on Windows
 1. Download and install **Node.js LTS** from [https://nodejs.org](https://nodejs.org). Verify in PowerShell or Command Prompt:
@@ -78,7 +118,7 @@ mysql -u root -p < database\schema.sql
 
 ---
 
-## 6. Gmail SMTP & App Password Configuration
+## 7. Gmail SMTP & App Password Configuration
 
 TaskFlow sends 4-digit verification OTPs and password reset emails using **Nodemailer** over **Gmail SMTP**. Google blocks normal account passwords for SMTP, so you must create a **Gmail App Password**:
 
@@ -90,7 +130,7 @@ TaskFlow sends 4-digit verification OTPs and password reset emails using **Nodem
 
 ---
 
-## 7. Environment Variables
+## 8. Environment Variables
 
 Copy `.env.example` to `.env` in the project root:
 
@@ -125,7 +165,7 @@ SMTP_FROM="TaskFlow <your_gmail_address@gmail.com>"
 
 ---
 
-## 8. Running the Application
+## 9. Running the Application
 
 1. Install dependencies:
    ```powershell
@@ -146,7 +186,7 @@ SMTP_FROM="TaskFlow <your_gmail_address@gmail.com>"
 
 ---
 
-## 9. REST API Documentation
+## 10. REST API Documentation
 
 All mutating requests (`POST`, `PUT`, `PATCH`, `DELETE`) must include the header `X-Requested-With: TaskFlow`. Authenticated endpoints require the `HttpOnly` `taskflow_token` cookie.
 
@@ -202,7 +242,7 @@ All mutating requests (`POST`, `PUT`, `PATCH`, `DELETE`) must include the header
 
 ---
 
-## 10. Security Highlights
+## 11. Security Highlights
 
 - **Password Security:** Passwords hashed with `bcryptjs` (12 salt rounds) with strict complexity validation.
 - **OTP Security:** Cryptographically random 4-digit codes (`crypto.randomInt`), stored only as salted SHA-256 hashes, verified via `crypto.timingSafeEqual`, 5-minute TTL, 30-second resend cooldown, max 5 failed attempts, single-use transactional consumption, and zero OTP exposure in any API response or UI preview.

@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My Tasks — TaskFlow</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/css/style.css" />
+    <link rel="stylesheet" href="/css/dashboard.css" />
+    <link rel="stylesheet" href="/css/tasks.css" />
+    <link rel="stylesheet" href="/css/responsive.css" />
+  </head>
+  <body class="auth-checking">
+    <div class="app-layout">
+      <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+      <aside class="sidebar" id="appSidebar"></aside>
+
+      <div class="app-main">
+        <header class="topbar" id="appTopbar"></header>
+
+        <main class="page-content">
+          <div class="page-toolbar">
+            <div>
+              <h2 style="font-size:22px;font-weight:700;margin-bottom:4px">Task Workspace</h2>
+              <span id="taskResultCount" class="mono-num" style="font-size:13px;color:var(--text-muted)">0 tasks</span>
+            </div>
+
+            <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+              <div class="segmented" role="group" aria-label="Display mode">
+                <button type="button" class="segmented-btn active" data-view-mode="list">
+                  <i data-lucide="list" style="width:15px;height:15px"></i>
+                  <span>List</span>
+                </button>
+                <button type="button" class="segmented-btn" data-view-mode="grid">
+                  <i data-lucide="layout-grid" style="width:15px;height:15px"></i>
+                  <span>Grid</span>
+                </button>
+              </div>
+              <button type="button" class="btn btn-primary" id="newTaskBtn">
+                <i data-lucide="plus" style="width:16px;height:16px"></i>
+                <span>New Task</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Status Filter Tabs -->
+          <div class="status-tabs">
+            <div class="segmented" role="tablist" aria-label="Filter by status">
+              <button type="button" class="segmented-btn active" data-status-tab="all">All Tasks</button>
+              <button type="button" class="segmented-btn" data-status-tab="todo">To Do</button>
+              <button type="button" class="segmented-btn" data-status-tab="in_progress">In Progress</button>
+              <button type="button" class="segmented-btn" data-status-tab="completed">Completed</button>
+              <button type="button" class="segmented-btn" data-status-tab="overdue">Overdue</button>
+            </div>
+          </div>
+
+          <!-- Combined Search, Filter & Sort Toolbar -->
+          <div class="filter-bar">
+            <div class="filter-search">
+              <i data-lucide="search" class="topbar-search-icon"></i>
+              <input
+                type="search"
+                id="filterSearchInput"
+                placeholder="Search by title or description..."
+                aria-label="Search tasks"
+              />
+            </div>
+
+            <select id="filterPrioritySelect" class="filter-select" aria-label="Filter by priority">
+              <option value="all">All Priorities</option>
+              <option value="urgent">Urgent</option>
+              <option value="high">High</option>
+              <option value="medium">Medium</option>
+              <option value="low">Low</option>
+            </select>
+
+            <select id="filterCategorySelect" class="filter-select" aria-label="Filter by category">
+              <option value="all">All Categories</option>
+            </select>
+
+            <select id="filterSortSelect" class="filter-select" aria-label="Sort tasks">
+              <option value="newest">Newest First</option>
+              <option value="oldest">Oldest First</option>
+              <option value="due_date">Due Date</option>
+              <option value="priority">Priority</option>
+              <option value="alphabetical">Alphabetical (A–Z)</option>
+            </select>
+
+            <button type="button" class="btn btn-ghost btn-sm" id="clearFiltersBtn">
+              Clear Filters
+            </button>
+          </div>
+
+          <!-- Tasks Container -->
+          <section id="tasksContainer" aria-live="polite"></section>
+        </main>
+      </div>
+    </div>
+
+    <!-- Create / Edit Task Modal -->
+    <div class="modal-backdrop" id="taskFormModal" role="dialog" aria-modal="true" aria-labelledby="taskFormModalTitle">
+      <div class="modal-dialog">
+        <div class="modal-header">
+          <h3 class="modal-title" id="taskFormModalTitle">Create New Task</h3>
+          <button type="button" class="icon-btn" data-close-modal aria-label="Close">×</button>
+        </div>
+        <form id="taskForm" novalidate>
+          <div class="modal-body">
+            <div id="taskFormAlert" class="alert" style="display:none" role="alert"></div>
+
+            <div class="form-group">
+              <label for="taskTitle" class="form-label">Task Title</label>
+              <input type="text" id="taskTitle" class="form-control" placeholder="Enter task title" required />
+            </div>
+
+            <div class="form-group">
+              <label for="taskDescription" class="form-label">Description</label>
+              <textarea id="taskDescription" class="form-control" placeholder="Describe deliverables, context, or next steps..."></textarea>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="taskCategory" class="form-label">Category</label>
+                <select id="taskCategory" class="form-control"></select>
+              </div>
+              <div class="form-group">
+                <label for="taskPriority" class="form-label">Priority</label>
+                <select id="taskPriority" class="form-control">
+                  <option value="low">Low</option>
+                  <option value="medium" selected>Medium</option>
+                  <option value="high">High</option>
+                  <option value="urgent">Urgent</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="taskStatus" class="form-label">Status</label>
+                <select id="taskStatus" class="form-control">
+                  <option value="todo" selected>To Do</option>
+                  <option value="in_progress">In Progress</option>
+                  <option value="completed">Completed</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="taskDueDate" class="form-label">Due Date</label>
+                <input type="date" id="taskDueDate" class="form-control" />
+              </div>
+            </div>
+
+            <div class="form-group" style="margin-bottom:0">
+              <label for="taskStartDate" class="form-label">Start Date</label>
+              <input type="date" id="taskStartDate" class="form-control" />
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-close-modal>Cancel</button>
+            <button type="submit" id="taskSaveBtn" class="btn btn-primary">Create Task</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- View Task Details Modal -->
+    <div class="modal-backdrop" id="viewTaskModal" role="dialog" aria-modal="true" aria-labelledby="viewTaskTitle">
+      <div class="modal-dialog">
+        <div class="modal-header">
+          <h3 class="modal-title" id="viewTaskTitle">Task Details</h3>
+          <button type="button" class="icon-btn" data-close-modal aria-label="Close">×</button>
+        </div>
+        <div class="modal-body">
+          <p id="viewTaskDesc" style="margin-bottom:20px;white-space:pre-wrap;line-height:1.6"></p>
+          <div class="clean-list" style="border-top:1px solid var(--border-subtle)">
+            <div class="clean-list-row">
+              <span style="color:var(--text-muted);font-size:13px">Category</span>
+              <strong id="viewTaskCategory" style="font-size:13.5px">—</strong>
+            </div>
+            <div class="clean-list-row">
+              <label for="viewTaskPrioritySelect" style="color:var(--text-muted);font-size:13px">Priority</label>
+              <select id="viewTaskPrioritySelect" class="filter-select" style="height:32px;font-size:13px;min-width:130px" aria-label="Change task priority">
+                <option value="low">Low</option>
+                <option value="medium">Medium</option>
+                <option value="high">High</option>
+                <option value="urgent">Urgent</option>
+              </select>
+            </div>
+            <div class="clean-list-row">
+              <label for="viewTaskStatusSelect" style="color:var(--text-muted);font-size:13px">Status</label>
+              <select id="viewTaskStatusSelect" class="filter-select" style="height:32px;font-size:13px;min-width:130px" aria-label="Change task status">
+                <option value="todo">To Do</option>
+                <option value="in_progress">In Progress</option>
+                <option value="completed">Completed</option>
+              </select>
+            </div>
+            <div class="clean-list-row">
+              <span style="color:var(--text-muted);font-size:13px">Start Date</span>
+              <span id="viewTaskStart" class="mono-num" style="font-size:13px">—</span>
+            </div>
+            <div class="clean-list-row">
+              <span style="color:var(--text-muted);font-size:13px">Due Date</span>
+              <span id="viewTaskDue" class="mono-num" style="font-size:13px">—</span>
+            </div>
+            <div class="clean-list-row">
+              <span style="color:var(--text-muted);font-size:13px">Created</span>
+              <span id="viewTaskCreated" class="mono-num" style="font-size:13px">—</span>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer" style="justify-content:space-between">
+          <button type="button" class="btn btn-ghost" style="color:var(--danger)" id="viewDeleteBtn">Delete</button>
+          <div style="display:flex;gap:8px">
+            <button type="button" class="btn btn-secondary" id="viewEditBtn">Edit</button>
+            <button type="button" class="btn btn-primary" id="viewCompleteBtn">Mark Completed</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="/vendor/lucide.min.js"></script>
+    <script type="module" src="/js/tasks.js"></script>
+  </body>
+</html>

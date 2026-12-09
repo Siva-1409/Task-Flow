@@ -1,0 +1,174 @@
+/* ==========================================================================
+   TaskFlow Responsive Breakpoints (Laptop, Tablet, Mobile)
+   ========================================================================== */
+
+@media (max-width: 1160px) {
+  .kpi-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .dashboard-charts-grid,
+  .dashboard-bottom-grid,
+  .calendar-layout,
+  .analytics-charts-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .analytics-full {
+    grid-column: span 1;
+  }
+
+  .task-grid,
+  .categories-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .steps-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 960px) {
+  .hero-grid,
+  .about-split,
+  .auth-shell,
+  .settings-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .auth-visual-panel {
+    display: none;
+  }
+
+  .auth-mobile-brand {
+    display: inline-flex;
+  }
+
+  .span-7,
+  .span-5,
+  .span-4,
+  .span-6 {
+    grid-column: span 12;
+  }
+
+  .cta-band {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 32px 24px;
+  }
+
+  /* Mobile slide-over navigation drawer */
+  .sidebar {
+    transform: translateX(-100%);
+    width: var(--sidebar-width);
+  }
+
+  body.sidebar-collapsed .sidebar {
+    width: var(--sidebar-width);
+  }
+
+  body.sidebar-mobile-open .sidebar {
+    transform: translateX(0);
+  }
+
+  body.sidebar-mobile-open .sidebar-backdrop {
+    display: block;
+  }
+
+  .app-main,
+  body.sidebar-collapsed .app-main {
+    margin-left: 0;
+  }
+
+  .mobile-menu-btn {
+    display: inline-flex;
+  }
+
+  .desktop-collapse-btn {
+    display: none;
+  }
+
+  .topbar {
+    padding: 0 16px;
+    height: 58px;
+  }
+
+  .topbar-search {
+    display: none;
+  }
+
+  .page-content {
+    padding: 20px 16px;
+  }
+
+  .analytics-kpi-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .landing-nav {
+    display: none;
+  }
+
+  .landing-header-inner {
+    height: 60px;
+    padding: 0 16px;
+  }
+
+  .hero-section {
+    padding: 44px 0 56px;
+  }
+
+  .preview-kpi-row {
+    grid-template-columns: 1fr;
+  }
+
+  .kpi-grid,
+  .analytics-kpi-grid,
+  .task-grid,
+  .categories-grid,
+  .steps-grid,
+  .form-row,
+  .about-points,
+  .theme-choice-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .welcome-row {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .profile-name-short {
+    display: none;
+  }
+
+  .popover-panel {
+    width: min(320px, calc(100vw - 24px));
+    right: -40px;
+  }
+
+  .calendar-cell {
+    min-height: 76px;
+    padding: 5px;
+  }
+
+  .calendar-event {
+    font-size: 10.5px;
+    padding: 2px 4px;
+  }
+
+  .otp-controls-row {
+    flex-wrap: wrap;
+  }
+
+  .otp-controls-row .otp-input {
+    width: 100%;
+    flex: 1 1 100%;
+  }
+
+  .otp-controls-row .btn {
+    flex: 1 1 auto;
+  }
+}

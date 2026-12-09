@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Create Account — TaskFlow</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/css/style.css" />
+    <link rel="stylesheet" href="/css/auth.css" />
+    <link rel="stylesheet" href="/css/responsive.css" />
+  </head>
+  <body>
+    <main class="auth-shell">
+      <section class="auth-visual-panel" aria-hidden="true">
+        <img
+          src="/assets/images/taskflow_workspace_hero_1796487080788.jpg"
+          alt=""
+          class="auth-visual-bg"
+          referrerpolicy="no-referrer"
+        />
+        <div class="auth-visual-scrim"></div>
+        <div class="auth-visual-content">
+          <a href="/index.html" class="brand-link">
+            <span class="brand-mark">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 12.5l4.2 4.2L19 7" />
+                <path d="M5 6.5h6" opacity="0.7" />
+              </svg>
+            </span>
+            <span>TaskFlow</span>
+          </a>
+
+          <div class="auth-visual-copy">
+            <h2>Start organising your goals with clarity.</h2>
+            <p>
+              Set up your personal workspace with default categories, deadline tracking, calendar views, and productivity analytics.
+            </p>
+          </div>
+
+          <div class="auth-visual-footer">TaskFlow Productivity Workspace</div>
+        </div>
+      </section>
+
+      <section class="auth-form-panel">
+        <div class="auth-card">
+          <a href="/index.html" class="brand-link auth-mobile-brand">
+            <span class="brand-mark">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 12.5l4.2 4.2L19 7" />
+                <path d="M5 6.5h6" opacity="0.7" />
+              </svg>
+            </span>
+            <span>TaskFlow</span>
+          </a>
+
+          <div class="auth-card-header">
+            <h1>Create your account</h1>
+            <p>Get started with TaskFlow in less than a minute.</p>
+          </div>
+
+          <div id="registerAlert" class="alert" style="display:none" role="alert"></div>
+
+          <form id="registerForm" novalidate>
+            <div class="form-group">
+              <label for="regFullName" class="form-label">Full Name</label>
+              <input
+                type="text"
+                id="regFullName"
+                class="form-control"
+                placeholder="Alex Morgan"
+                autocomplete="name"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="regEmail" class="form-label">Email Address</label>
+              <input
+                type="email"
+                id="regEmail"
+                class="form-control"
+                placeholder="you@example.com"
+                autocomplete="email"
+                required
+              />
+            </div>
+
+            <div class="otp-box" id="regOtpBox">
+              <div class="otp-box-header">
+                <span class="otp-box-title">Email Verification (4-Digit OTP)</span>
+                <span class="otp-status" id="regOtpStatus">Not verified</span>
+              </div>
+              <div class="otp-controls-row">
+                <input
+                  type="text"
+                  id="regOtpInput"
+                  class="form-control otp-input"
+                  inputmode="numeric"
+                  maxlength="4"
+                  placeholder="0000"
+                  autocomplete="one-time-code"
+                  aria-label="4-digit email verification OTP"
+                />
+                <button type="button" id="regSendOtpBtn" class="btn btn-secondary btn-sm">
+                  Send OTP
+                </button>
+                <button type="button" id="regVerifyOtpBtn" class="btn btn-primary btn-sm">
+                  Verify
+                </button>
+              </div>
+              <div id="regOtpFeedback" class="otp-feedback" style="display:none" role="status"></div>
+            </div>
+
+            <div class="form-group">
+              <label for="regPassword" class="form-label">Password</label>
+              <input
+                type="password"
+                id="regPassword"
+                class="form-control"
+                placeholder="Create a strong password"
+                autocomplete="new-password"
+                required
+              />
+              <div class="password-strength">
+                <div class="strength-bars" aria-hidden="true">
+                  <span class="strength-bar"></span>
+                  <span class="strength-bar"></span>
+                  <span class="strength-bar"></span>
+                  <span class="strength-bar"></span>
+                </div>
+                <span class="strength-label" id="strengthLabel">
+                  Use at least 8 characters with uppercase, lowercase, and a number
+                </span>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="regConfirmPassword" class="form-label">Confirm Password</label>
+              <input
+                type="password"
+                id="regConfirmPassword"
+                class="form-control"
+                placeholder="Repeat your password"
+                autocomplete="new-password"
+                required
+              />
+            </div>
+
+            <button type="submit" id="registerSubmitBtn" class="btn btn-primary" style="width:100%">
+              Create Account
+            </button>
+          </form>
+
+          <p class="auth-switch">
+            Already have an account? <a href="/login.html" class="auth-link">Sign in</a>
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <script src="/vendor/lucide.min.js"></script>
+    <script type="module" src="/js/auth.js"></script>
+  </body>
+</html>

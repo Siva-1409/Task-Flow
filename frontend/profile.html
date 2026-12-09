@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Profile — TaskFlow</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/css/style.css" />
+    <link rel="stylesheet" href="/css/dashboard.css" />
+    <link rel="stylesheet" href="/css/responsive.css" />
+  </head>
+  <body class="auth-checking">
+    <div class="app-layout">
+      <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+      <aside class="sidebar" id="appSidebar"></aside>
+
+      <div class="app-main">
+        <header class="topbar" id="appTopbar"></header>
+
+        <main class="page-content" style="max-width:760px">
+          <div class="surface surface-pad">
+            <div class="profile-summary-card">
+              <div class="avatar-initials avatar-lg" id="profileAvatarLg">TF</div>
+              <div>
+                <h2 id="profileDisplayName" style="font-size:20px;font-weight:700;margin-bottom:4px">Loading...</h2>
+                <div class="meta-line">
+                  <span id="profileDisplayEmail">—</span>
+                  <span class="meta-sep">·</span>
+                  <span>Member since <strong id="profileCreatedAt" class="mono-num">—</strong></span>
+                </div>
+              </div>
+            </div>
+
+            <div id="profileAlert" class="alert" style="display:none" role="alert"></div>
+
+            <form id="profileForm" novalidate>
+              <div class="form-group">
+                <label for="profileFullName" class="form-label">Full Name</label>
+                <input type="text" id="profileFullName" class="form-control" required />
+              </div>
+
+              <div class="form-group">
+                <label for="profileEmail" class="form-label">Email Address</label>
+                <input type="email" id="profileEmail" class="form-control" required />
+              </div>
+
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:20px">
+                <a href="/settings.html" class="auth-link" style="font-size:13.5px">Manage password &amp; theme in Settings →</a>
+                <button type="submit" id="profileSaveBtn" class="btn btn-primary">Save Profile</button>
+              </div>
+            </form>
+          </div>
+        </main>
+      </div>
+    </div>
+
+    <script src="/vendor/lucide.min.js"></script>
+    <script type="module" src="/js/settings.js"></script>
+  </body>
+</html>

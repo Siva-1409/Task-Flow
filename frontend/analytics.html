@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Analytics — TaskFlow</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/css/style.css" />
+    <link rel="stylesheet" href="/css/dashboard.css" />
+    <link rel="stylesheet" href="/css/tasks.css" />
+    <link rel="stylesheet" href="/css/analytics.css" />
+    <link rel="stylesheet" href="/css/responsive.css" />
+  </head>
+  <body class="auth-checking">
+    <div class="app-layout">
+      <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+      <aside class="sidebar" id="appSidebar"></aside>
+
+      <div class="app-main">
+        <header class="topbar" id="appTopbar"></header>
+
+        <main class="page-content">
+          <div class="page-toolbar">
+            <div>
+              <h2 style="font-size:22px;font-weight:700;margin-bottom:4px">Productivity Analytics</h2>
+              <p style="font-size:14px">Live performance metrics computed directly from your saved tasks.</p>
+            </div>
+
+            <div class="analytics-range-bar">
+              <div class="segmented" role="group" aria-label="Preset date range">
+                <button type="button" class="segmented-btn" data-range="7d">7 Days</button>
+                <button type="button" class="segmented-btn active" data-range="30d">30 Days</button>
+                <button type="button" class="segmented-btn" data-range="90d">90 Days</button>
+                <button type="button" class="segmented-btn" data-range="all">All Time</button>
+              </div>
+              <input type="date" id="analyticsStartDate" class="filter-select" style="min-width:136px" aria-label="Range start date" />
+              <input type="date" id="analyticsEndDate" class="filter-select" style="min-width:136px" aria-label="Range end date" />
+              <button type="button" class="btn btn-secondary btn-sm" id="applyCustomRangeBtn">Apply</button>
+            </div>
+          </div>
+
+          <!-- 6 Analytics KPIs -->
+          <section class="analytics-kpi-grid" aria-label="Analytics summary">
+            <article class="kpi-card">
+              <div class="kpi-head"><span>Tasks Created</span><i data-lucide="file-plus-2" class="kpi-icon"></i></div>
+              <div class="kpi-value" id="statTotalCreated">0</div>
+              <div class="kpi-delta">In selected period</div>
+            </article>
+            <article class="kpi-card">
+              <div class="kpi-head"><span>Tasks Completed</span><i data-lucide="check-check" class="kpi-icon" style="color:var(--success)"></i></div>
+              <div class="kpi-value" id="statTotalCompleted">0</div>
+              <div class="kpi-delta">Marked finished</div>
+            </article>
+            <article class="kpi-card">
+              <div class="kpi-head"><span>Completion Percentage</span><i data-lucide="percent" class="kpi-icon" style="color:var(--accent)"></i></div>
+              <div class="kpi-value" id="statCompletionRate">0%</div>
+              <div class="kpi-delta">Completed vs total</div>
+            </article>
+            <article class="kpi-card">
+              <div class="kpi-head"><span>Overdue Tasks</span><i data-lucide="alert-triangle" class="kpi-icon" style="color:var(--danger)"></i></div>
+              <div class="kpi-value" id="statOverdueCount">0</div>
+              <div class="kpi-delta">Past due &amp; incomplete</div>
+            </article>
+            <article class="kpi-card">
+              <div class="kpi-head"><span>Most Productive Day</span><i data-lucide="award" class="kpi-icon" style="color:var(--warning)"></i></div>
+              <div class="kpi-value" id="statBestDay" style="font-size:21px;font-family:var(--font-display)">—</div>
+              <div class="kpi-delta" id="statBestDaySub">—</div>
+            </article>
+            <article class="kpi-card">
+              <div class="kpi-head"><span>Weekly Productivity Trend</span><i data-lucide="trending-up" class="kpi-icon"></i></div>
+              <div class="kpi-value" id="statWeeklyTrend">0%</div>
+              <div class="kpi-delta" id="statWeeklyTrendSub">Last 7d vs prior 7d</div>
+            </article>
+          </section>
+
+          <!-- 5 Chart.js Visualizations -->
+          <section class="analytics-charts-grid">
+            <div class="surface surface-pad">
+              <div class="panel-header">
+                <h3 class="panel-title">Weekly Productivity</h3>
+              </div>
+              <div class="analytics-chart-wrap">
+                <canvas id="analyticsWeeklyChart"></canvas>
+              </div>
+            </div>
+
+            <div class="surface surface-pad">
+              <div class="panel-header">
+                <h3 class="panel-title">Monthly Task Completion</h3>
+              </div>
+              <div class="analytics-chart-wrap">
+                <canvas id="analyticsMonthlyChart"></canvas>
+              </div>
+            </div>
+
+            <div class="surface surface-pad">
+              <div class="panel-header">
+                <h3 class="panel-title">Completed vs Pending Tasks</h3>
+              </div>
+              <div class="analytics-chart-wrap">
+                <canvas id="analyticsCompletionChart"></canvas>
+              </div>
+            </div>
+
+            <div class="surface surface-pad">
+              <div class="panel-header">
+                <h3 class="panel-title">Priority Distribution</h3>
+              </div>
+              <div class="analytics-chart-wrap">
+                <canvas id="analyticsPriorityChart"></canvas>
+              </div>
+            </div>
+
+            <div class="surface surface-pad analytics-full">
+              <div class="panel-header">
+                <h3 class="panel-title">Category-wise Distribution</h3>
+              </div>
+              <div class="analytics-chart-wrap">
+                <canvas id="analyticsCategoryChart"></canvas>
+              </div>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <script src="/vendor/lucide.min.js"></script>
+    <script src="/vendor/chart.umd.min.js"></script>
+    <script type="module" src="/js/analytics.js"></script>
+  </body>
+</html>

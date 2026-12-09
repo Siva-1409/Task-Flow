@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard — TaskFlow</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/css/style.css" />
+    <link rel="stylesheet" href="/css/dashboard.css" />
+    <link rel="stylesheet" href="/css/tasks.css" />
+    <link rel="stylesheet" href="/css/responsive.css" />
+  </head>
+  <body class="auth-checking">
+    <div class="app-layout">
+      <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+      <aside class="sidebar" id="appSidebar"></aside>
+
+      <div class="app-main">
+        <header class="topbar" id="appTopbar"></header>
+
+        <main class="page-content">
+          <div class="welcome-row">
+            <div>
+              <h2 class="welcome-title" id="welcomeHeading">Welcome back!</h2>
+              <p class="welcome-sub" id="welcomeSubtitle">Loading your workspace summary...</p>
+            </div>
+            <button type="button" class="btn btn-primary" id="dashboardNewTaskBtn">
+              <i data-lucide="plus" style="width:16px;height:16px"></i>
+              <span>New Task</span>
+            </button>
+          </div>
+
+          <!-- 4 Statistics Cards -->
+          <section class="kpi-grid" aria-label="Task statistics">
+            <article class="kpi-card">
+              <div class="kpi-head">
+                <span>Total Tasks</span>
+                <i data-lucide="layers" class="kpi-icon"></i>
+              </div>
+              <div class="kpi-value" id="kpiTotal">0</div>
+              <div class="kpi-delta" id="kpiTotalDelta">—</div>
+            </article>
+
+            <article class="kpi-card">
+              <div class="kpi-head">
+                <span>Completed Tasks</span>
+                <i data-lucide="check-circle-2" class="kpi-icon" style="color:var(--success)"></i>
+              </div>
+              <div class="kpi-value" id="kpiCompleted">0</div>
+              <div class="kpi-delta" id="kpiCompletedDelta">—</div>
+            </article>
+
+            <article class="kpi-card">
+              <div class="kpi-head">
+                <span>Pending Tasks</span>
+                <i data-lucide="clock" class="kpi-icon" style="color:var(--accent)"></i>
+              </div>
+              <div class="kpi-value" id="kpiPending">0</div>
+              <div class="kpi-delta" id="kpiPendingDelta">—</div>
+            </article>
+
+            <article class="kpi-card">
+              <div class="kpi-head">
+                <span>Overdue Tasks</span>
+                <i data-lucide="alert-circle" class="kpi-icon" style="color:var(--danger)"></i>
+              </div>
+              <div class="kpi-value" id="kpiOverdue">0</div>
+              <div class="kpi-delta" id="kpiOverdueDelta">—</div>
+            </article>
+          </section>
+
+          <!-- Overall Completion Progress -->
+          <section class="surface completion-strip" aria-label="Overall completion rate">
+            <div style="white-space:nowrap">
+              <strong style="font-size:14px;display:block">Overall Completion Rate</strong>
+              <span style="font-size:12.5px;color:var(--text-muted)">Calculated across all saved tasks</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill" id="completionProgressBar" style="width:0%"></div>
+            </div>
+            <span class="mono-num" id="completionPercentLabel" style="font-size:16px;font-weight:700">0%</span>
+          </section>
+
+          <!-- Charts Grid -->
+          <section class="dashboard-charts-grid">
+            <div class="surface surface-pad">
+              <div class="panel-header">
+                <h3 class="panel-title">Weekly Task Completion</h3>
+                <a href="/analytics.html" class="auth-link" style="font-size:13px">Full analytics →</a>
+              </div>
+              <div class="chart-box">
+                <canvas id="weeklyCompletionChart"></canvas>
+              </div>
+            </div>
+
+            <div class="surface surface-pad">
+              <div class="panel-header">
+                <h3 class="panel-title">Priority Distribution</h3>
+              </div>
+              <div class="chart-box">
+                <canvas id="priorityDistChart"></canvas>
+              </div>
+            </div>
+          </section>
+
+          <!-- Bottom Grid: Upcoming Tasks + Categories + Recent Activity -->
+          <section class="dashboard-bottom-grid">
+            <div class="surface surface-pad">
+              <div class="panel-header">
+                <h3 class="panel-title">Upcoming Tasks</h3>
+                <a href="/tasks.html" class="auth-link" style="font-size:13px">View all tasks →</a>
+              </div>
+              <div class="clean-list" id="upcomingTasksList">
+                <div class="skeleton" style="height:140px"></div>
+              </div>
+            </div>
+
+            <div style="display:flex;flex-direction:column;gap:20px">
+              <div class="surface surface-pad">
+                <div class="panel-header">
+                  <h3 class="panel-title">Category Distribution</h3>
+                  <a href="/categories.html" class="auth-link" style="font-size:13px">Manage →</a>
+                </div>
+                <div id="categoryDistList">
+                  <div class="skeleton" style="height:100px"></div>
+                </div>
+              </div>
+
+              <div class="surface surface-pad">
+                <div class="panel-header">
+                  <h3 class="panel-title">Recent Activity</h3>
+                </div>
+                <div class="clean-list" id="recentActivityList">
+                  <div class="skeleton" style="height:110px"></div>
+                </div>
+              </div>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <!-- Quick Create Task Modal -->
+    <div class="modal-backdrop" id="quickTaskModal" role="dialog" aria-modal="true" aria-labelledby="quickTaskModalTitle">
+      <div class="modal-dialog">
+        <div class="modal-header">
+          <h3 class="modal-title" id="quickTaskModalTitle">Create New Task</h3>
+          <button type="button" class="icon-btn" data-close-modal aria-label="Close">×</button>
+        </div>
+        <form id="quickTaskForm" novalidate>
+          <div class="modal-body">
+            <div id="quickTaskAlert" class="alert" style="display:none" role="alert"></div>
+            <div class="form-group">
+              <label for="quickTaskTitle" class="form-label">Task Title</label>
+              <input type="text" id="quickTaskTitle" class="form-control" placeholder="e.g., Prepare sprint review slides" required />
+            </div>
+            <div class="form-group">
+              <label for="quickTaskDesc" class="form-label">Description</label>
+              <textarea id="quickTaskDesc" class="form-control" placeholder="Add notes, links, or deliverables..."></textarea>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="quickTaskCategory" class="form-label">Category</label>
+                <select id="quickTaskCategory" class="form-control"></select>
+              </div>
+              <div class="form-group">
+                <label for="quickTaskPriority" class="form-label">Priority</label>
+                <select id="quickTaskPriority" class="form-control">
+                  <option value="low">Low</option>
+                  <option value="medium" selected>Medium</option>
+                  <option value="high">High</option>
+                  <option value="urgent">Urgent</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="quickTaskStatus" class="form-label">Status</label>
+                <select id="quickTaskStatus" class="form-control">
+                  <option value="todo" selected>To Do</option>
+                  <option value="in_progress">In Progress</option>
+                  <option value="completed">Completed</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="quickTaskDue" class="form-label">Due Date</label>
+                <input type="date" id="quickTaskDue" class="form-control" />
+              </div>
+            </div>
+            <div class="form-group" style="margin-bottom:0">
+              <label for="quickTaskStart" class="form-label">Start Date (optional)</label>
+              <input type="date" id="quickTaskStart" class="form-control" />
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-close-modal>Cancel</button>
+            <button type="submit" id="quickTaskSaveBtn" class="btn btn-primary">Create Task</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <script src="/vendor/lucide.min.js"></script>
+    <script src="/vendor/chart.umd.min.js"></script>
+    <script type="module" src="/js/dashboard.js"></script>
+  </body>
+</html>

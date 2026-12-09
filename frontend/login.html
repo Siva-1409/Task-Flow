@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sign In — TaskFlow</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/css/style.css" />
+    <link rel="stylesheet" href="/css/auth.css" />
+    <link rel="stylesheet" href="/css/responsive.css" />
+  </head>
+  <body>
+    <main class="auth-shell">
+      <section class="auth-visual-panel" aria-hidden="true">
+        <img
+          src="/assets/images/taskflow_workspace_hero_1796487080788.jpg"
+          alt=""
+          class="auth-visual-bg"
+          referrerpolicy="no-referrer"
+        />
+        <div class="auth-visual-scrim"></div>
+        <div class="auth-visual-content">
+          <a href="/index.html" class="brand-link">
+            <span class="brand-mark">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 12.5l4.2 4.2L19 7" />
+                <path d="M5 6.5h6" opacity="0.7" />
+              </svg>
+            </span>
+            <span>TaskFlow</span>
+          </a>
+
+          <div class="auth-visual-copy">
+            <h2>Plan Smarter. Work Better. Achieve More.</h2>
+            <p>
+              Return to your tasks, upcoming deadlines, interactive calendar, and live productivity analytics in one workspace.
+            </p>
+          </div>
+
+          <div class="auth-visual-footer">TaskFlow Productivity Workspace</div>
+        </div>
+      </section>
+
+      <section class="auth-form-panel">
+        <div class="auth-card">
+          <a href="/index.html" class="brand-link auth-mobile-brand">
+            <span class="brand-mark">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 12.5l4.2 4.2L19 7" />
+                <path d="M5 6.5h6" opacity="0.7" />
+              </svg>
+            </span>
+            <span>TaskFlow</span>
+          </a>
+
+          <div class="auth-card-header">
+            <h1>Welcome back</h1>
+            <p>Sign in to access your TaskFlow dashboard and tasks.</p>
+          </div>
+
+          <div id="loginAlert" class="alert" style="display:none" role="alert"></div>
+
+          <form id="loginForm" novalidate>
+            <div class="form-group">
+              <label for="loginEmail" class="form-label">Email Address</label>
+              <input
+                type="email"
+                id="loginEmail"
+                class="form-control"
+                placeholder="you@example.com"
+                autocomplete="email"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="loginPassword" class="form-label">Password</label>
+              <input
+                type="password"
+                id="loginPassword"
+                class="form-control"
+                placeholder="Enter your password"
+                autocomplete="current-password"
+                required
+              />
+            </div>
+
+            <div class="auth-row-between">
+              <label class="checkbox-label">
+                <input type="checkbox" id="rememberMe" />
+                <span>Remember me</span>
+              </label>
+              <a href="#" class="auth-link" id="openForgotModalBtn">Forgot password?</a>
+            </div>
+
+            <button type="submit" id="loginSubmitBtn" class="btn btn-primary" style="width:100%">
+              Sign In
+            </button>
+          </form>
+
+          <p class="auth-switch">
+            Don’t have an account? <a href="/register.html" class="auth-link">Create one</a>
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <!-- Password Recovery Modal -->
+    <div class="modal-backdrop" id="forgotModal" role="dialog" aria-modal="true" aria-labelledby="forgotModalTitle">
+      <div class="modal-dialog" style="max-width:460px">
+        <div class="modal-header">
+          <h3 class="modal-title" id="forgotModalTitle">Password Recovery</h3>
+          <button type="button" class="icon-btn" data-close-forgot aria-label="Close">×</button>
+        </div>
+        <form id="forgotForm" novalidate>
+          <div class="modal-body">
+            <p style="font-size:14px;margin-bottom:16px">
+              Enter your account email address to initiate a time-limited password reset token on the server.
+            </p>
+            <div id="forgotAlert" class="alert" style="display:none" role="alert"></div>
+            <div class="form-group" style="margin-bottom:0">
+              <label for="forgotEmail" class="form-label">Email Address</label>
+              <input
+                type="email"
+                id="forgotEmail"
+                class="form-control"
+                placeholder="you@example.com"
+                required
+              />
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-close-forgot>Cancel</button>
+            <button type="submit" id="forgotSubmitBtn" class="btn btn-primary">
+              Request Password Reset
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Reset Password Modal (activated by email link ?reset_token=...) -->
+    <div class="modal-backdrop" id="resetModal" role="dialog" aria-modal="true" aria-labelledby="resetModalTitle">
+      <div class="modal-dialog" style="max-width:460px">
+        <div class="modal-header">
+          <h3 class="modal-title" id="resetModalTitle">Choose a New Password</h3>
+          <button type="button" class="icon-btn" data-close-reset aria-label="Close">×</button>
+        </div>
+        <form id="resetForm" novalidate>
+          <div class="modal-body">
+            <div id="resetAlert" class="alert" style="display:none" role="alert"></div>
+            <div class="form-group">
+              <label for="resetNewPassword" class="form-label">New Password</label>
+              <input
+                type="password"
+                id="resetNewPassword"
+                class="form-control"
+                placeholder="At least 8 chars, upper, lower, number"
+                autocomplete="new-password"
+                required
+              />
+            </div>
+            <div class="form-group" style="margin-bottom:0">
+              <label for="resetConfirmPassword" class="form-label">Confirm New Password</label>
+              <input
+                type="password"
+                id="resetConfirmPassword"
+                class="form-control"
+                placeholder="Repeat new password"
+                autocomplete="new-password"
+                required
+              />
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-close-reset>Cancel</button>
+            <button type="submit" id="resetSubmitBtn" class="btn btn-primary">
+              Save New Password
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <script src="/vendor/lucide.min.js"></script>
+    <script type="module" src="/js/auth.js"></script>
+  </body>
+</html>

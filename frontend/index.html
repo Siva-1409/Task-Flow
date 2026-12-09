@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TaskFlow — Plan Smarter. Work Better. Achieve More.</title>
+    <meta
+      name="description"
+      content="Organise your tasks, manage deadlines and track your productivity with TaskFlow."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/css/style.css" />
+    <link rel="stylesheet" href="/css/responsive.css" />
+  </head>
+  <body>
+    <header class="landing-header">
+      <div class="landing-header-inner">
+        <a href="/index.html" class="brand-link">
+          <span class="brand-mark">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12.5l4.2 4.2L19 7" />
+              <path d="M5 6.5h6" opacity="0.7" />
+            </svg>
+          </span>
+          <span>TaskFlow</span>
+        </a>
+
+        <nav class="landing-nav" aria-label="Main navigation">
+          <a href="#home">Home</a>
+          <a href="#features">Features</a>
+          <a href="#how-it-works">How It Works</a>
+          <a href="#about">About</a>
+          <a href="/login.html">Login</a>
+        </nav>
+
+        <div>
+          <a href="/register.html" class="btn btn-primary">Get Started</a>
+        </div>
+      </div>
+    </header>
+
+    <main id="home">
+      <section class="hero-section">
+        <div class="landing-container">
+          <div class="hero-grid">
+            <div>
+              <span class="hero-kicker">Plan Smarter. Work Better. Achieve More.</span>
+              <h1 class="hero-title">Take Control of Your Time. Achieve More.</h1>
+              <p class="hero-desc">
+                Organise your tasks, manage deadlines and track your productivity with one simple and powerful workspace.
+              </p>
+              <div class="hero-actions">
+                <a href="/register.html" class="btn btn-primary btn-lg">Get Started</a>
+                <a href="#features" class="btn btn-secondary btn-lg">Explore Features</a>
+              </div>
+              <div class="hero-proof">
+                <span>Built for students and professionals</span>
+                <span class="meta-sep">·</span>
+                <span>Calendar and analytics included</span>
+                <span class="meta-sep">·</span>
+                <span>Light and dark themes</span>
+              </div>
+            </div>
+
+            <div class="hero-preview" aria-label="TaskFlow workspace preview">
+              <div class="preview-chrome">
+                <strong style="color:var(--text-primary);font-family:var(--font-display)">Workspace Overview</strong>
+                <span class="mono-num">This Week</span>
+              </div>
+              <div class="preview-body">
+                <div class="preview-kpi-row">
+                  <div class="preview-kpi">
+                    <div class="preview-kpi-label">Completed</div>
+                    <div class="preview-kpi-val">18</div>
+                  </div>
+                  <div class="preview-kpi">
+                    <div class="preview-kpi-label">In Progress</div>
+                    <div class="preview-kpi-val">6</div>
+                  </div>
+                  <div class="preview-kpi">
+                    <div class="preview-kpi-label">Completion</div>
+                    <div class="preview-kpi-val" style="color:var(--accent)">75%</div>
+                  </div>
+                </div>
+
+                <div class="preview-list">
+                  <div class="preview-task-row">
+                    <div class="preview-task-left">
+                      <span class="preview-check done" aria-hidden="true">✓</span>
+                      <span class="preview-task-title done">Finalise sprint architecture document</span>
+                    </div>
+                    <span class="status-text status-completed">Completed</span>
+                  </div>
+                  <div class="preview-task-row">
+                    <div class="preview-task-left">
+                      <span class="preview-check" aria-hidden="true"></span>
+                      <span class="preview-task-title">Prepare quarterly analytics review</span>
+                    </div>
+                    <span class="priority-text priority-high">High · Tomorrow</span>
+                  </div>
+                  <div class="preview-task-row">
+                    <div class="preview-task-left">
+                      <span class="preview-check" aria-hidden="true"></span>
+                      <span class="preview-task-title">Submit database systems lab report</span>
+                    </div>
+                    <span class="priority-text priority-urgent">Urgent · Today</span>
+                  </div>
+                  <div class="preview-task-row" style="border-bottom:none">
+                    <div class="preview-task-left">
+                      <span class="preview-check" aria-hidden="true"></span>
+                      <span class="preview-task-title">Update project milestone calendar</span>
+                    </div>
+                    <span class="priority-text priority-medium">Medium · Fri</span>
+                  </div>
+                </div>
+
+                <div class="preview-bars" aria-hidden="true">
+                  <div class="preview-bar-col"><div class="preview-bar" style="height:42%"></div><span class="preview-bar-day">M</span></div>
+                  <div class="preview-bar-col"><div class="preview-bar" style="height:64%"></div><span class="preview-bar-day">T</span></div>
+                  <div class="preview-bar-col"><div class="preview-bar active" style="height:88%"></div><span class="preview-bar-day">W</span></div>
+                  <div class="preview-bar-col"><div class="preview-bar" style="height:54%"></div><span class="preview-bar-day">T</span></div>
+                  <div class="preview-bar-col"><div class="preview-bar active" style="height:96%"></div><span class="preview-bar-day">F</span></div>
+                  <div class="preview-bar-col"><div class="preview-bar" style="height:36%"></div><span class="preview-bar-day">S</span></div>
+                  <div class="preview-bar-col"><div class="preview-bar" style="height:48%"></div><span class="preview-bar-day">S</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="landing-section" id="features">
+        <div class="landing-container">
+          <div class="section-header">
+            <span class="section-eyebrow">Core Capabilities</span>
+            <h2 class="section-title">Everything required to stay organised from morning plan to completed work</h2>
+            <p class="section-lead">
+              TaskFlow brings structured task management, calendar scheduling, and real productivity metrics into one focused environment.
+            </p>
+          </div>
+
+          <div class="features-bento">
+            <article class="feature-tile span-7">
+              <span class="feature-num">01.</span>
+              <div>
+                <h3>Smart Task Management</h3>
+                <p>
+                  Create, edit, categorise, and prioritise tasks in seconds. Switch smoothly between high-density List View and visual Grid View with multi-criteria search, filtering, and sorting.
+                </p>
+              </div>
+            </article>
+
+            <article class="feature-tile span-5">
+              <span class="feature-num">02.</span>
+              <div>
+                <h3>Productivity Dashboard</h3>
+                <p>
+                  Open your day with a live summary of total, completed, pending, and overdue tasks alongside weekly completion charts and recent activity.
+                </p>
+              </div>
+            </article>
+
+            <article class="feature-tile span-4">
+              <span class="feature-num">03.</span>
+              <div>
+                <h3>Deadline Management</h3>
+                <p>
+                  Set start and due dates with priority indicators and automatic in-app reminders for approaching and overdue milestones.
+                </p>
+              </div>
+            </article>
+
+            <article class="feature-tile span-4">
+              <span class="feature-num">04.</span>
+              <div>
+                <h3>Calendar Integration</h3>
+                <p>
+                  Visualise every deadline across an interactive monthly calendar, inspect tasks by date, and schedule new deliverables directly on any day.
+                </p>
+              </div>
+            </article>
+
+            <article class="feature-tile span-4">
+              <span class="feature-num">05.</span>
+              <div>
+                <h3>Performance Analytics</h3>
+                <p>
+                  Measure weekly and monthly output, priority mix, category balance, and your most productive weekday using interactive charts computed from real records.
+                </p>
+              </div>
+            </article>
+
+            <article class="feature-tile span-6">
+              <span class="feature-num">06.</span>
+              <div>
+                <h3>Personalised Workspace</h3>
+                <p>
+                  Build custom colour-coded categories, configure notification preferences, and switch seamlessly between crisp Light and Dark themes saved to your account.
+                </p>
+              </div>
+            </article>
+
+            <article class="feature-tile span-6">
+              <span class="feature-num">07.</span>
+              <div>
+                <h3>Private &amp; Secure by Design</h3>
+                <p>
+                  Every account is protected with strong password hashing, secure HTTP-only authentication cookies, strict per-user data ownership, and parameterized relational queries.
+                </p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="landing-section" id="how-it-works">
+        <div class="landing-container">
+          <div class="section-header">
+            <span class="section-eyebrow">How It Works</span>
+            <h2 class="section-title">From scattered notes to consistent execution in four steps</h2>
+          </div>
+
+          <div class="steps-grid">
+            <div class="step-item">
+              <span class="step-index">Step 01</span>
+              <h3>Create your account</h3>
+              <p>Sign up in seconds with email, 4-digit OTP verification, and a strong password. Default categories are ready immediately.</p>
+            </div>
+            <div class="step-item">
+              <span class="step-index">Step 02</span>
+              <h3>Organise your tasks</h3>
+              <p>Capture deliverables with priorities, due dates, and custom colour-coded categories.</p>
+            </div>
+            <div class="step-item">
+              <span class="step-index">Step 03</span>
+              <h3>Track your progress</h3>
+              <p>Monitor upcoming deadlines on your calendar and update statuses as work moves to completion.</p>
+            </div>
+            <div class="step-item">
+              <span class="step-index">Step 04</span>
+              <h3>Achieve your goals</h3>
+              <p>Review weekly and monthly analytics to spot patterns and keep momentum steady.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="landing-section" id="about">
+        <div class="landing-container">
+          <div class="about-split">
+            <div class="about-media">
+              <img
+                src="/assets/images/taskflow_focus_planning_1796487080119.jpg"
+                alt="Minimalist planning notebook and workspace setup"
+                referrerpolicy="no-referrer"
+              />
+            </div>
+            <div class="about-content">
+              <span class="section-eyebrow">About TaskFlow</span>
+              <h2 class="section-title">Designed for calm, deliberate daily execution</h2>
+              <p>
+                Most task managers either overwhelm you with complex team bureaucracy or leave you with a flat checklist that hides upcoming deadlines. TaskFlow strikes the balance: structured enough for coursework, sprints, and personal goals, yet fast enough to update in seconds.
+              </p>
+              <div class="about-points">
+                <div class="about-point">
+                  <strong>Relational Accuracy</strong>
+                  <span>Every chart, deadline, and activity log is backed by live database records.</span>
+                </div>
+                <div class="about-point">
+                  <strong>Zero Clutter</strong>
+                  <span>Clean typography and deliberate spacing keep your priorities front and center.</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="landing-section">
+        <div class="landing-container">
+          <div class="cta-band">
+            <div>
+              <h2 class="section-title" style="margin-bottom:8px">Ready to structure your week with clarity?</h2>
+              <p style="font-size:15.5px">Create your free TaskFlow workspace and start tracking real progress today.</p>
+            </div>
+            <div style="display:flex;gap:12px;flex-wrap:wrap">
+              <a href="/register.html" class="btn btn-primary btn-lg">Get Started</a>
+              <a href="/login.html" class="btn btn-secondary btn-lg">Sign In</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="landing-footer">
+      <div class="landing-container footer-inner">
+        <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">
+          <a href="/index.html" class="brand-link" style="font-size:16px">
+            <span class="brand-mark" style="width:26px;height:26px">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12.5l4.2 4.2L19 7" />
+                <path d="M5 6.5h6" opacity="0.7" />
+              </svg>
+            </span>
+            <span>TaskFlow</span>
+          </a>
+          <span>Plan Smarter. Work Better. Achieve More.</span>
+        </div>
+
+        <div class="footer-links">
+          <a href="#features">Features</a>
+          <a href="#how-it-works">How It Works</a>
+          <a href="#about">About</a>
+          <a href="/login.html">Login</a>
+          <a href="/register.html">Register</a>
+        </div>
+      </div>
+    </footer>
+
+    <script type="module">
+      import { initSavedTheme } from '/js/api.js';
+      initSavedTheme();
+    </script>
+  </body>
+</html>

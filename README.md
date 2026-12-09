@@ -249,3 +249,28 @@ All mutating requests (`POST`, `PUT`, `PATCH`, `DELETE`) must include the header
 - **Session & Transport Security:** Signed JWTs stored exclusively in `HttpOnly` cookies (`SameSite=Lax` on local HTTP, `Secure; SameSite=None; Partitioned` on HTTPS), Helmet security headers, CSRF custom-header + same-origin validation, and Express rate limiting on auth, OTP, and API routes.
 - **Database Integrity:** 100% parameterized `mysql2` queries (`?` placeholders) preventing SQL injection, foreign-key constraints with cascading deletes, and strict `user_id = ?` ownership enforcement on every read and write.
 - **XSS Protection:** All dynamic user content rendered in the Vanilla JS frontend is escaped via `escapeHtml()` or assigned via `textContent`.
+
+## 12. Application Screenshots
+
+Explore the TaskFlow application through the following screenshots.
+
+### 1. Homepage
+![TaskFlow Homepage](screenshots/homepage.png)
+
+### 2. Login Page
+![TaskFlow Login](screenshots/loginpage.png)
+
+### 3. Dashboard
+![TaskFlow Dashboard](screenshots/dashboard.png)
+
+### 4. Task Management
+![Task Management](screenshots/task.png)
+
+### 5. Calendar
+![TaskFlow Calendar](screenshots/calendar.png)
+
+### 6. Analytics
+![TaskFlow Analytics](screenshots/analytics.png)
+
+### 7. Categories
+![TaskFlow Categories](screenshots/categories.png)
